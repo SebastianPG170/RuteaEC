@@ -33,3 +33,14 @@ CREATE TABLE IF NOT EXISTS admins (
   email         VARCHAR(120) NOT NULL UNIQUE,
   password_hash VARCHAR(100) NOT NULL
 );
+
+-- Demanda: cada fila es una reserva de una experiencia (la usa el core para comparar ciudades).
+-- ON DELETE CASCADE: si se borra la experiencia, se borran sus reservas.
+CREATE TABLE IF NOT EXISTS reservations (
+  id            SERIAL PRIMARY KEY,
+  experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
+  people        INTEGER NOT NULL CHECK (people BETWEEN 1 AND 50),
+  visit_date    DATE NOT NULL,
+  created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS reservations_experience_idx ON reservations (experience_id);

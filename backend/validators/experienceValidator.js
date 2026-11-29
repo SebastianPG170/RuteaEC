@@ -73,4 +73,4 @@ function validateCity(input = {}) {
   return { errors, ok: Object.keys(errors).length === 0, values: { name, regionId } };
 }
 
-module.exports = { validateExperience, validateCity };
+module.exports = { validateExperience, validateCity, toId };

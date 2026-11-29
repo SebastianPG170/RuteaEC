@@ -8,6 +8,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "db:init": "node scripts/init-db.js",
+    "db:demo": "node scripts/demo-data.js",
     "admin:create": "node scripts/create-admin.js",
     "test": "node --test"
   },

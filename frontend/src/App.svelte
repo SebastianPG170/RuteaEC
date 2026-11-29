@@ -4,6 +4,8 @@
   import Experiencias from './pages/Experiencias.svelte';
   import ExperienciaForm from './pages/ExperienciaForm.svelte';
   import Ciudades from './pages/Ciudades.svelte';
+  import Reservas from './pages/Reservas.svelte';
+  import Comparador from './pages/Comparador.svelte';
 
   // Router por hash: la ruta es lo que va después del #
   let ruta = $state(location.hash.slice(1) || '/experiencias');
@@ -35,6 +37,8 @@
       <nav class="side__nav" aria-label="Principal">
         <a href="#/experiencias" class:activo={ruta.startsWith('/experiencias')}>Experiencias</a>
         <a href="#/ciudades" class:activo={ruta.startsWith('/ciudades')}>Ciudades</a>
+        <a href="#/reservas" class:activo={ruta.startsWith('/reservas')}>Reservas</a>
+        <a href="#/comparador" class:activo={ruta.startsWith('/comparador')}>Comparador</a>
       </nav>
       <div class="side__user">
         <span class="side__email">{auth.admin.email}</span>
@@ -53,6 +57,10 @@
         {/key}
       {:else if ruta === '/ciudades'}
         <Ciudades />
+      {:else if ruta === '/reservas'}
+        <Reservas />
+      {:else if ruta === '/comparador'}
+        <Comparador />
       {:else}
         <h1>Página no encontrada</h1>
         <p><a href="#/experiencias">Volver a experiencias</a></p>

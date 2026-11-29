@@ -5,6 +5,8 @@ const auth = require('../controllers/authController');
 const catalog = require('../controllers/catalogController');
 const experiences = require('../controllers/experienceController');
 const cities = require('../controllers/cityController');
+const reservations = require('../controllers/reservationController');
+const core = require('../controllers/coreController');
 
 const router = express.Router();
 
@@ -33,5 +35,14 @@ router.delete('/experiences/:id', experiences.remove);
 router.get('/cities', cities.list);
 router.post('/cities', cities.create);
 router.delete('/cities/:id', cities.remove);
+
+router.get('/reservations', reservations.list);
+router.post('/reservations', reservations.create);
+router.delete('/reservations/:id', reservations.remove);
+
+// Core: compara oferta (experiencias) contra demanda (reservas)
+router.get('/core/comparador', core.comparador);
+router.get('/core/regiones', core.regiones);
+router.get('/core/tendencia', core.tendencia);
 
 module.exports = router;
