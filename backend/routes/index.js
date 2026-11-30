@@ -31,6 +31,7 @@ router.get('/experiences/:id', experiences.get);
 router.post('/experiences', experiences.create);
 router.put('/experiences/:id', experiences.update);
 router.delete('/experiences/:id', experiences.remove);
+router.get('/experiences/count',experiences._______);
 
 router.get('/cities', cities.list);
 router.post('/cities', cities.create);

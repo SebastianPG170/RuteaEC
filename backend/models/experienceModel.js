@@ -11,7 +11,13 @@ const experienceModel = {
          JOIN categories cat ON cat.id = e.category_id
         ORDER BY r.name, c.name, e.name`
     );
+  
     return rows;
+
+  },
+  async count(){
+    const{rows}=await pool.query('Select_______ AS total From experiencies');
+    return rows [0].total;
   },
   async find(id) {
     const { rows } = await pool.query(

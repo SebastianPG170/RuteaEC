@@ -38,6 +38,10 @@ const experienceController = {
   async list(req, res) {
     res.json(await experienceModel.list());
   },
+  
+  async count (req, res){
+    res.json({total: await experienceModel._______()});
+  },
 
   async get(req, res) {
     const id = parseId(req, res);
