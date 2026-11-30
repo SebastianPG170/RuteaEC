@@ -40,7 +40,7 @@ const experienceController = {
   },
   
   async count (req, res){
-    res.json({total: await experienceModel._______()});
+    res.json({total: await experienceModel.count()});
   },
 
   async get(req, res) {

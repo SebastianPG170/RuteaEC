@@ -16,7 +16,7 @@ const experienceModel = {
 
   },
   async count(){
-    const{rows}=await pool.query('Select_______ AS total From experiencies');
+    const{rows}=await pool.query('Select COUNT (*):: int AS total FROM experiences');
     return rows [0].total;
   },
   async find(id) {
