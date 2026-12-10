@@ -125,6 +125,39 @@ const coreModel = {
   //   return rows;
   // },
   // ---------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------
+  // PLANTILLA DE REPORTE (comentada). Paso 1 de 4: el SQL. Ver tambien PLANTILLA_REPORTE.md
+  // Cuando te pidan un reporte, quita los "//" y cambia SOLO segun lo que pidan:
+  //   * AGRUPAR POR (elige UNA variante de FROM y GROUP BY, y el campo "grupo" del SELECT):
+  //       REGION    -> FROM regions r LEFT JOIN cities c ON c.region_id = r.id
+  //                    LEFT JOIN experiences e ON e.city_id = c.id          | grupo: r.name | GROUP BY r.name
+  //       CIUDAD    -> FROM cities c LEFT JOIN experiences e ON e.city_id = c.id
+  //                                                                         | grupo: c.name | GROUP BY c.name
+  //       CATEGORIA -> FROM categories cat LEFT JOIN experiences e ON e.category_id = cat.id
+  //                                                                         | grupo: cat.name | GROUP BY cat.name
+  //       MES       -> FROM reservations rs (sin JOIN)  | grupo: TO_CHAR(DATE_TRUNC('month', rs.visit_date), 'YYYY-MM')
+  //                    | GROUP BY 1 | y el filtro de fechas va en WHERE, no en el ON
+  //   * MEDIDAS: COUNT(rs.id) = reservas, SUM(rs.people) = personas, COUNT(DISTINCT e.id) = experiencias,
+  //              ROUND(AVG(e.price), 2) = precio promedio.
+  //   * FECHAS: $1 = desde y $2 = hasta (formato AAAA-MM-DD). Van como parametros, nunca pegados al texto.
+  //
+  // async reporte(desde, hasta) {
+  //   const { rows } = await pool.query(
+  //     `SELECT r.name AS grupo,
+  //             COUNT(rs.id)::int AS reservas,
+  //             COALESCE(SUM(rs.people), 0)::int AS personas
+  //        FROM regions r
+  //        LEFT JOIN cities c ON c.region_id = r.id
+  //        LEFT JOIN experiences e ON e.city_id = c.id
+  //        LEFT JOIN reservations rs ON rs.experience_id = e.id
+  //                                 AND rs.visit_date BETWEEN $1 AND $2
+  //       GROUP BY r.name
+  //       ORDER BY personas DESC`,
+  //     [desde, hasta]
+  //   );
+  //   return rows;
+  // },
+  // ---------------------------------------------------------------------------------
 };
 
 module.exports = coreModel;

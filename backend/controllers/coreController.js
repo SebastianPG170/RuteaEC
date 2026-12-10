@@ -25,6 +25,22 @@ const coreController = {
   //   res.json(await coreModel.porCategoria());
   // },
   // ---------------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------------
+  // PLANTILLA DE REPORTE (comentada). Paso 2 de 4: el controlador.
+  // Lee ?desde=2026-11-01&hasta=2026-11-30 de la direccion. Si no vienen, usa todo el rango.
+  // Valida el formato de fecha: asi una fecha mal escrita da 400 y no un error 500.
+  // Cambia solo "reporte" si lo renombras (debe ser igual que en el modelo y la ruta).
+  //
+  // async reporte(req, res) {
+  //   const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+  //   const desde = req.query.desde || '1900-01-01';
+  //   const hasta = req.query.hasta || '2999-12-31';
+  //   if (!FECHA.test(desde) || !FECHA.test(hasta)) {
+  //     return res.status(400).json({ error: 'Las fechas deben tener el formato AAAA-MM-DD.' });
+  //   }
+  //   res.json(await coreModel.reporte(desde, hasta));
+  // },
+  // ---------------------------------------------------------------------------------
 };
 
 module.exports = coreController;

@@ -52,4 +52,7 @@ router.get('/core/tendencia', core.tendencia);
 // que tienen :id, si no Express la confunde con un id.
 // router.get('/core/categorias', core.porCategoria);
 
+// PLANTILLA DE REPORTE (comentada). Paso 3 de 4: la ruta. Cambia "/core/reporte" y "core.reporte" si renombras.
+// router.get('/core/reporte', core.reporte);
+
 module.exports = router;

@@ -6,6 +6,8 @@
   import Ciudades from './pages/Ciudades.svelte';
   import Reservas from './pages/Reservas.svelte';
   import Comparador from './pages/Comparador.svelte';
+  // PLANTILLA DE REPORTE (comentada), paso 4a de 4: importar la pantalla (ver PLANTILLA_REPORTE.md)
+  // import Reporte from './pages/Reporte.svelte';
 
   // Router por hash: la ruta es lo que va después del #
   let ruta = $state(location.hash.slice(1) || '/experiencias');
@@ -39,6 +41,9 @@
         <a href="#/ciudades" class:activo={ruta.startsWith('/ciudades')}>Ciudades</a>
         <a href="#/reservas" class:activo={ruta.startsWith('/reservas')}>Reservas</a>
         <a href="#/comparador" class:activo={ruta.startsWith('/comparador')}>Comparador</a>
+        <!-- PLANTILLA DE REPORTE, paso 4b: enlace del menu. Quita este comentario y cambia el texto visible.
+        <a href="#/reporte" class:activo={ruta.startsWith('/reporte')}>Reporte</a>
+        -->
       </nav>
       <div class="side__user">
         <span class="side__email">{auth.admin.email}</span>
@@ -61,6 +66,10 @@
         <Reservas />
       {:else if ruta === '/comparador'}
         <Comparador />
+      <!-- PLANTILLA DE REPORTE, paso 4c: la ruta. Quita este comentario (va antes del {:else} final).
+      {:else if ruta === '/reporte'}
+        <Reporte />
+      -->
       {:else}
         <h1>Página no encontrada</h1>
         <p><a href="#/experiencias">Volver a experiencias</a></p>
