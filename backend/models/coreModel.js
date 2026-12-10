@@ -106,6 +106,25 @@ const coreModel = {
       }),
     };
   },
+  // ---------------------------------------------------------------------------------
+  // PLANTILLA (comentada): como agregar una CONSULTA NUEVA. Paso 1 de 4: el SQL aqui.
+  // Para usarla: copia el bloque, quita los "//" del inicio, y cambia SOLO lo marcado.
+  //   - porCategoria  -> el nombre de tu metodo (el mismo que usaras en el controlador y la ruta)
+  //   - categories, cat, experiences, e -> nombres de tablas y sus alias (ver db/schema.sql)
+  //   - category_id, name -> columnas
+  // Recuerda: una coma al final del metodo, y los valores del usuario van como $1, $2 (nunca pegados).
+  //
+  // async porCategoria() {
+  //   const { rows } = await pool.query(
+  //     `SELECT cat.name AS categoria, COUNT(e.id)::int AS experiencias
+  //        FROM categories cat
+  //        LEFT JOIN experiences e ON e.category_id = cat.id AND e.active
+  //       GROUP BY cat.name
+  //       ORDER BY cat.name`
+  //   );
+  //   return rows;
+  // },
+  // ---------------------------------------------------------------------------------
 };
 
 module.exports = coreModel;

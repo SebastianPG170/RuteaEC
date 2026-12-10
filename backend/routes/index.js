@@ -47,4 +47,9 @@ router.get('/core/comparador', core.comparador);
 router.get('/core/regiones', core.regiones);
 router.get('/core/tendencia', core.tendencia);
 
+// PLANTILLA (comentada). Paso 3 de 4: la RUTA. Cambia "/core/categorias" (la direccion que llamara
+// el frontend) y "core.porCategoria" (igual al metodo del controlador). Una ruta fija va ANTES de las
+// que tienen :id, si no Express la confunde con un id.
+// router.get('/core/categorias', core.porCategoria);
+
 module.exports = router;
