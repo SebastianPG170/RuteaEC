@@ -31,8 +31,11 @@ CREATE TABLE IF NOT EXISTS experiences (
 CREATE TABLE IF NOT EXISTS admins (
   id            SERIAL PRIMARY KEY,
   email         VARCHAR(120) NOT NULL UNIQUE,
-  password_hash VARCHAR(100) NOT NULL
+  password_hash VARCHAR(100) NOT NULL,
+  role          VARCHAR(10) NOT NULL DEFAULT 'admin' CHECK (role IN ('admin', 'turista'))
 );
+-- Para bases que ya existian sin la columna (no hace nada si ya esta):
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS role VARCHAR(10) NOT NULL DEFAULT 'admin' CHECK (role IN ('admin', 'turista'));
 
 -- Demanda: cada fila es una reserva de una experiencia (la usa el core para comparar ciudades).
 -- ON DELETE CASCADE: si se borra la experiencia, se borran sus reservas.

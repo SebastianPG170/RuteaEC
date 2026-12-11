@@ -6,11 +6,14 @@
   import Ciudades from './pages/Ciudades.svelte';
   import Reservas from './pages/Reservas.svelte';
   import Comparador from './pages/Comparador.svelte';
+  import Catalogo from './pages/Catalogo.svelte';
   // PLANTILLA DE REPORTE (comentada), paso 4a de 4: importar la pantalla (ver PLANTILLA_REPORTE.md)
   // import Reporte from './pages/Reporte.svelte';
 
   // Router por hash: la ruta es lo que va después del #
   let ruta = $state(location.hash.slice(1) || '/experiencias');
+  // El usuario turista solo ve el catalogo; el administrador ve todo el panel
+  let esTurista = $derived(auth.admin?.role === 'turista');
   let idEditar = $derived(ruta.match(/^\/experiencias\/(\d+)\/editar$/)?.[1]);
 
   $effect(() => {
@@ -24,7 +27,8 @@
   $effect(() => {
     if (auth.loading) return;
     if (!auth.admin && ruta !== '/login') location.hash = '#/login';
-    else if (auth.admin && ruta === '/login') location.hash = '#/experiencias';
+    else if (auth.admin && ruta === '/login') location.hash = esTurista ? '#/catalogo' : '#/experiencias';
+    else if (esTurista && ruta !== '/catalogo') location.hash = '#/catalogo';
   });
 </script>
 
@@ -32,6 +36,22 @@
   <p class="estado estado--centro">Cargando...</p>
 {:else if !auth.admin}
   <Login />
+{:else if esTurista}
+  <div class="shell">
+    <aside class="side">
+      <a class="side__brand" href="#/catalogo"><img class="side__mapa" src="/ecuador.svg" alt="" /><span>Rutea<br />EC</span></a>
+      <nav class="side__nav" aria-label="Principal">
+        <a href="#/catalogo" class="activo">Elegir experiencia</a>
+      </nav>
+      <div class="side__user">
+        <span class="side__email">{auth.admin.email}</span>
+        <button class="btn btn--ghost" onclick={cerrarSesion}>Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="content">
+      <Catalogo />
+    </main>
+  </div>
 {:else}
   <div class="shell">
     <aside class="side">

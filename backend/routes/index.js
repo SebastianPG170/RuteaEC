@@ -1,12 +1,13 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const { requireAdmin } = require('../middleware/auth');
+const { requireAdmin, requireTurista } = require('../middleware/auth');
 const auth = require('../controllers/authController');
 const catalog = require('../controllers/catalogController');
 const experiences = require('../controllers/experienceController');
 const cities = require('../controllers/cityController');
 const reservations = require('../controllers/reservationController');
 const core = require('../controllers/coreController');
+const turista = require('../controllers/turistaController');
 
 const router = express.Router();
 
@@ -18,6 +19,10 @@ const loginLimiter = rateLimit({
 router.post('/auth/login', loginLimiter, auth.login);
 router.post('/auth/logout', auth.logout);
 router.get('/auth/me', auth.me);
+
+// Rutas del usuario turista (solo ver el catalogo y reservar)
+router.get('/turista/experiencias', requireTurista, turista.catalogo);
+router.post('/turista/reservas', requireTurista, turista.reservar);
 
 // Todo lo de abajo exige sesion de administrador
 router.use(requireAdmin);

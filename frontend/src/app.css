@@ -70,6 +70,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-vi
 .check input { width: auto; }
 .field-error, .alert { color: var(--danger); font-weight: 700; font-size: .9rem; }
 .alert { background: #fdecea; padding: .6rem .75rem; border-radius: .5rem; margin: 0 0 1rem; }
+.alert--ok { background: #e3f4e6; color: #14532d; }
 
 .btn { display: inline-block; padding: .6rem 1.1rem; border: 2px solid var(--ink); border-radius: .5rem; background: var(--ink); color: #fff; font: 700 1rem var(--font-body); text-decoration: none; text-align: center; cursor: pointer; }
 .btn--ghost { background: transparent; color: var(--ink); }

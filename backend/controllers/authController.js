@@ -7,7 +7,7 @@ const DUMMY_HASH = bcrypt.hashSync('no-existe', 12);
 const authController = {
   me(req, res) {
     if (!req.session.adminId) return res.status(401).json({ error: 'Sin sesión.' });
-    res.json({ email: req.session.adminEmail });
+    res.json({ email: req.session.adminEmail, role: req.session.role });
   },
 
   async login(req, res) {
@@ -22,7 +22,8 @@ const authController = {
       if (err) return res.status(500).json({ error: 'No se pudo iniciar sesión.' });
       req.session.adminId = admin.id;
       req.session.adminEmail = admin.email;
-      req.session.save(() => res.json({ email: admin.email }));
+      req.session.role = admin.role;
+      req.session.save(() => res.json({ email: admin.email, role: admin.role }));
     });
   },
 
