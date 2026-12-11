@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { api } from '../lib/api.js';
-  import { claseRegion, colorRegion } from '../lib/regions.js';
+  import { claseRegion } from '../lib/regions.js';
   import { duracion, fechaCorta } from '../lib/formato.js';
 
   // Pestaña del turista: en un rango de fechas, que experiencias ocuparon mas los turistas
@@ -39,9 +39,6 @@
     ver();
   }
 
-  // El ranking de personas y el de horas se miden contra el MAYOR de su propia lista
-  let maxPersonas = $derived(Math.max(1, ...(resultado?.masOcupadas ?? []).map((e) => e.personas)));
-  let maxMinutos = $derived(Math.max(1, ...(resultado?.masProvecho ?? []).map((e) => e.minutos)));
   const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 </script>
 
@@ -76,43 +73,53 @@
   </p>
 
   {#if resultado.totales.reservas > 0}
-    <div class="grid-2">
-      <section class="card">
-        <h2>Más ocupadas</h2>
-        <p class="def">Las que reunieron más personas.</p>
-        <ol class="rank">
-          {#each resultado.masOcupadas as e, i (e.id)}
-            <li>
-              <span class="rank__n">{i + 1}</span>
-              <div class="rank__cuerpo">
-                <p class="rank__nombre">{e.name}</p>
-                <p class="rank__meta"><span class="tag {claseRegion(e.region)}">{e.region}</span> {e.city} · {e.category}</p>
-                <div class="rank__barra"><span style="width: {(e.personas / maxPersonas) * 100}%; background: {colorRegion(e.region)}"></span></div>
-                <p class="rank__valor"><strong>{plural(e.personas, 'persona', 'personas')}</strong> · {plural(e.reservas, 'reserva', 'reservas')}</p>
-              </div>
-            </li>
-          {/each}
-        </ol>
-      </section>
+    <section class="bloque">
+      <h2>Más ocupadas</h2>
+      <p class="def">Las que reunieron más personas.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="num">#</th><th>Experiencia</th><th>Ciudad</th><th>Categoría</th><th class="num">Personas</th><th class="num">Reservas</th></tr>
+          </thead>
+          <tbody>
+            {#each resultado.masOcupadas as e, i (e.id)}
+              <tr>
+                <td class="num">{i + 1}</td>
+                <td class="nombre">{e.name}</td>
+                <td><span class="tag {claseRegion(e.region)}">{e.region}</span> {e.city}</td>
+                <td>{e.category}</td>
+                <td class="num">{e.personas}</td>
+                <td class="num">{e.reservas}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <section class="card">
-        <h2>Más provecho</h2>
-        <p class="def">Las que dieron más horas de experiencia: personas × duración.</p>
-        <ol class="rank">
-          {#each resultado.masProvecho as e, i (e.id)}
-            <li>
-              <span class="rank__n">{i + 1}</span>
-              <div class="rank__cuerpo">
-                <p class="rank__nombre">{e.name}</p>
-                <p class="rank__meta"><span class="tag {claseRegion(e.region)}">{e.region}</span> {e.city} · {e.category}</p>
-                <div class="rank__barra"><span style="width: {(e.minutos / maxMinutos) * 100}%; background: {colorRegion(e.region)}"></span></div>
-                <p class="rank__valor"><strong>{e.horas} h</strong> · {e.personas} {e.personas === 1 ? 'persona' : 'personas'} × {duracion(e.duration_minutes)}</p>
-              </div>
-            </li>
-          {/each}
-        </ol>
-      </section>
-    </div>
+    <section class="bloque">
+      <h2>Más provecho</h2>
+      <p class="def">Las que dieron más horas de experiencia: personas × duración.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th class="num">#</th><th>Experiencia</th><th>Ciudad</th><th>Categoría</th><th>Cálculo</th><th class="num">Horas</th></tr>
+          </thead>
+          <tbody>
+            {#each resultado.masProvecho as e, i (e.id)}
+              <tr>
+                <td class="num">{i + 1}</td>
+                <td class="nombre">{e.name}</td>
+                <td><span class="tag {claseRegion(e.region)}">{e.region}</span> {e.city}</td>
+                <td>{e.category}</td>
+                <td>{e.personas} {e.personas === 1 ? 'persona' : 'personas'} × {duracion(e.duration_minutes)}</td>
+                <td class="num"><strong>{e.horas} h</strong></td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
   {/if}
 {/if}
 
@@ -122,16 +129,7 @@
   .rango .btn { justify-self: start; }
 
   .resumen { margin: 0 0 1rem; color: var(--ink); font: 800 1.35rem/1.25 var(--font-title); }
-  .def { margin: 0 0 1rem; font-size: .9rem; }
-
-  .rank { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
-  .rank li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .75rem; align-items: start; }
-  .rank__n { font: 800 1.6rem/1 var(--font-title); color: var(--ink); }
-  .rank__cuerpo p { margin: 0; }
-  .rank__nombre { font-weight: 700; color: var(--ink); }
-  .rank__meta { font-size: .9rem; margin: .15rem 0 .4rem !important; }
-  /* Barra con el mismo borde grueso y color de region que los graficos del Comparador */
-  .rank__barra { height: .9rem; border: 2px solid var(--ink); background: #fff; }
-  .rank__barra span { display: block; height: 100%; }
-  .rank__valor { margin-top: .35rem !important; font-size: .95rem; color: var(--ink); }
+  .bloque { margin-bottom: 1.5rem; }
+  .bloque h2 { margin-bottom: .25rem; }
+  .def { margin: 0 0 .75rem; font-size: .9rem; }
 </style>
