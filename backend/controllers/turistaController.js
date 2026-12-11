@@ -18,8 +18,13 @@ const turistaController = {
     if (!experiencia || !experiencia.active) {
       return res.status(400).json({ error: 'Revisa los campos marcados.', fields: { experienceId: 'Esa experiencia no está disponible.' } });
     }
-    await reservationModel.create(result.values);
+    // Se guarda quien reservo (el id sale de la sesion, no de lo que mande el navegador)
+    await reservationModel.create(result.values, req.session.adminId);
     res.status(201).json({ ok: true });
+  },
+
+  async misReservas(req, res) {
+    res.json(await reservationModel.listByUser(req.session.adminId));
   },
 };
 

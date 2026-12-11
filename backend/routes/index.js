@@ -23,6 +23,7 @@ router.get('/auth/me', auth.me);
 // Rutas del usuario turista (solo ver el catalogo y reservar)
 router.get('/turista/experiencias', requireTurista, turista.catalogo);
 router.post('/turista/reservas', requireTurista, turista.reservar);
+router.get('/turista/mis-reservas', requireTurista, turista.misReservas);
 
 // Todo lo de abajo exige sesion de administrador
 router.use(requireAdmin);

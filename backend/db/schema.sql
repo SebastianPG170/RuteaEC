@@ -44,6 +44,10 @@ CREATE TABLE IF NOT EXISTS reservations (
   experience_id INTEGER NOT NULL REFERENCES experiences(id) ON DELETE CASCADE,
   people        INTEGER NOT NULL CHECK (people BETWEEN 1 AND 50),
   visit_date    DATE NOT NULL,
-  created_at    TIMESTAMP NOT NULL DEFAULT NOW()
+  created_at    TIMESTAMP NOT NULL DEFAULT NOW(),
+  -- Quien reservo (usuario turista). NULL si la registro el administrador o es un dato de ejemplo.
+  user_id       INTEGER REFERENCES admins(id) ON DELETE SET NULL
 );
+-- Para bases que ya existian sin la columna (no hace nada si ya esta):
+ALTER TABLE reservations ADD COLUMN IF NOT EXISTS user_id INTEGER REFERENCES admins(id) ON DELETE SET NULL;
 CREATE INDEX IF NOT EXISTS reservations_experience_idx ON reservations (experience_id);

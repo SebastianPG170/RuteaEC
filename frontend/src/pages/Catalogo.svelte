@@ -5,6 +5,7 @@
 
   // Pantalla del usuario turista: elige una experiencia activa y registra su reserva.
   let experiencias = $state([]);
+  let misReservas = $state([]);
   let cargando = $state(true);
   let error = $state('');
   let exito = $state('');
@@ -16,9 +17,14 @@
   // La experiencia elegida, para mostrar su nombre en el formulario
   let elegida = $derived(experiencias.find((x) => x.id === form.experienceId));
 
+  async function cargarMisReservas() {
+    misReservas = await api('/turista/mis-reservas');
+  }
+
   onMount(async () => {
     try {
       experiencias = await api('/turista/experiencias');
+      await cargarMisReservas();
     } catch (e) {
       error = e.message;
     } finally {
@@ -42,6 +48,7 @@
       await api('/turista/reservas', { method: 'POST', body: form });
       exito = `Reserva registrada: ${form.people} ${Number(form.people) === 1 ? 'persona' : 'personas'} en "${elegida?.name}".`;
       form.experienceId = '';
+      await cargarMisReservas();
     } catch (err) {
       errores = err.fields || {};
       error = err.message;
@@ -107,4 +114,29 @@
       <button class="btn" type="submit" disabled={!elegida || guardando}>{guardando ? 'Reservando...' : 'Reservar'}</button>
     </div>
   </form>
+
+  <h2 class="mis">Mis reservas</h2>
+  {#if misReservas.length === 0}
+    <p class="estado">Todavía no has reservado nada. Elige una experiencia arriba.</p>
+  {:else}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fecha</th><th>Experiencia</th><th>Ciudad</th><th class="num">Personas</th></tr></thead>
+        <tbody>
+          {#each misReservas as r (r.id)}
+            <tr>
+              <td>{r.visit_date}</td>
+              <td class="nombre">{r.experience}</td>
+              <td>{r.city}</td>
+              <td class="num">{r.people}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  {/if}
 {/if}
+
+<style>
+  .mis { margin: 2rem 0 .75rem; color: var(--ink); font: 800 1.3rem/1.1 var(--font-title); }
+</style>
