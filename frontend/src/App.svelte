@@ -7,12 +7,13 @@
   import Reservas from './pages/Reservas.svelte';
   import Comparador from './pages/Comparador.svelte';
   import Catalogo from './pages/Catalogo.svelte';
+  import Plan from './pages/Plan.svelte';
   // PLANTILLA DE REPORTE (comentada), paso 4a de 4: importar la pantalla (ver PLANTILLA_REPORTE.md)
   // import Reporte from './pages/Reporte.svelte';
 
   // Router por hash: la ruta es lo que va después del #
   let ruta = $state(location.hash.slice(1) || '/experiencias');
-  // El usuario turista solo ve el catalogo; el administrador ve todo el panel
+  // El usuario turista solo ve el catalogo y el planificador; el administrador ve todo el panel
   let esTurista = $derived(auth.admin?.role === 'turista');
   let idEditar = $derived(ruta.match(/^\/experiencias\/(\d+)\/editar$/)?.[1]);
 
@@ -28,7 +29,7 @@
     if (auth.loading) return;
     if (!auth.admin && ruta !== '/login') location.hash = '#/login';
     else if (auth.admin && ruta === '/login') location.hash = esTurista ? '#/catalogo' : '#/experiencias';
-    else if (esTurista && ruta !== '/catalogo') location.hash = '#/catalogo';
+    else if (esTurista && ruta !== '/catalogo' && ruta !== '/plan') location.hash = '#/catalogo';
   });
 </script>
 
@@ -41,7 +42,8 @@
     <aside class="side">
       <a class="side__brand" href="#/catalogo"><img class="side__mapa" src="/ecuador.svg" alt="" /><span>Rutea<br />EC</span></a>
       <nav class="side__nav" aria-label="Principal">
-        <a href="#/catalogo" class="activo">Elegir experiencia</a>
+        <a href="#/catalogo" class:activo={ruta === '/catalogo'}>Elegir experiencia</a>
+        <a href="#/plan" class:activo={ruta === '/plan'}>Arma tu plan</a>
       </nav>
       <div class="side__user">
         <span class="side__email">{auth.admin.email}</span>
@@ -49,7 +51,11 @@
       </div>
     </aside>
     <main class="content">
-      <Catalogo />
+      {#if ruta === '/plan'}
+        <Plan />
+      {:else}
+        <Catalogo />
+      {/if}
     </main>
   </div>
 {:else}
