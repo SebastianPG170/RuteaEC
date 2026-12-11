@@ -4,8 +4,9 @@
   import { claseRegion, colorRegion } from '../lib/regions.js';
   import { duracion, fechaCorta } from '../lib/formato.js';
 
-  // Pestaña del turista: en un rango de fechas, que experiencias se ocuparon mas
+  // Pestaña del turista: en un rango de fechas, que experiencias ocuparon mas los turistas
   // y cuales dieron mas provecho (horas de experiencia disfrutadas = personas x duracion).
+  // Solo cuentan las reservas hechas por turistas.
   // toLocaleDateString('en-CA') da la fecha como año-mes-día en la hora local.
   const hoy = new Date();
   const haceUnMes = new Date(hoy.getTime() - 29 * 24 * 60 * 60 * 1000);
@@ -47,7 +48,7 @@
 <div class="bar">
   <div>
     <h1>Ranking de experiencias</h1>
-    <p class="sub">Mira qué experiencias se ocuparon más y cuáles dieron más provecho en las fechas que elijas.</p>
+    <p class="sub">Qué experiencias eligieron más los turistas y cuáles dieron más provecho en las fechas que elijas.</p>
   </div>
 </div>
 
@@ -68,7 +69,7 @@
 {#if resultado}
   <p class="resumen">
     {#if resultado.totales.reservas === 0}
-      No hubo reservas entre {fechaCorta(resultado.desde)} y {fechaCorta(resultado.hasta)}. Prueba con otro rango.
+      No hubo reservas de turistas entre {fechaCorta(resultado.desde)} y {fechaCorta(resultado.hasta)}. Prueba con otro rango.
     {:else}
       Del {fechaCorta(resultado.desde)} al {fechaCorta(resultado.hasta)}: {plural(resultado.totales.reservas, 'reserva', 'reservas')} y {plural(resultado.totales.personas, 'persona', 'personas')}.
     {/if}

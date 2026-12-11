@@ -106,8 +106,10 @@ const coreModel = {
       }),
     };
   },
-  // Una fila por experiencia ACTIVA con lo que se reservo en el rango de fechas de VISITA (inclusive).
-  // La fecha va en el ON del LEFT JOIN (no en el WHERE) para que las experiencias sin reservas
+  // Una fila por experiencia ACTIVA con lo que RESERVARON LOS TURISTAS en el rango de fechas de VISITA (inclusive).
+  // Las reservas que registra el administrador (user_id NULL) o hechas por un admin no cuentan:
+  // solo las de usuarios con rol 'turista'.
+  // Las condiciones van en el ON del LEFT JOIN (no en el WHERE) para que las experiencias sin reservas
   // en ese rango sigan apareciendo con 0 en vez de desaparecer.
   async ranking(desde, hasta) {
     const { rows } = await pool.query(
@@ -119,6 +121,7 @@ const coreModel = {
          JOIN regions r ON r.id = c.region_id
          JOIN categories cat ON cat.id = e.category_id
          LEFT JOIN reservations rs ON rs.experience_id = e.id AND rs.visit_date BETWEEN $1 AND $2
+                              AND rs.user_id IN (SELECT id FROM admins WHERE role = 'turista')
         WHERE e.active
         GROUP BY e.id, c.name, r.name, cat.name
         ORDER BY e.name`,
