@@ -106,6 +106,27 @@ const coreModel = {
       }),
     };
   },
+  // Una fila por experiencia ACTIVA con lo que se reservo en el rango de fechas de VISITA (inclusive).
+  // La fecha va en el ON del LEFT JOIN (no en el WHERE) para que las experiencias sin reservas
+  // en ese rango sigan apareciendo con 0 en vez de desaparecer.
+  async ranking(desde, hasta) {
+    const { rows } = await pool.query(
+      `SELECT e.id, e.name, e.duration_minutes, c.name AS city, r.name AS region, cat.name AS category,
+              COALESCE(SUM(rs.people), 0)::int AS personas,
+              COUNT(rs.id)::int AS reservas
+         FROM experiences e
+         JOIN cities c ON c.id = e.city_id
+         JOIN regions r ON r.id = c.region_id
+         JOIN categories cat ON cat.id = e.category_id
+         LEFT JOIN reservations rs ON rs.experience_id = e.id AND rs.visit_date BETWEEN $1 AND $2
+        WHERE e.active
+        GROUP BY e.id, c.name, r.name, cat.name
+        ORDER BY e.name`,
+      [desde, hasta]
+    );
+    return rows.map((x) => ({ ...x, personas: Number(x.personas), reservas: Number(x.reservas) }));
+  },
+
   // ---------------------------------------------------------------------------------
   // PLANTILLA (comentada): como agregar una CONSULTA NUEVA. Paso 1 de 4: el SQL aqui.
   // Para usarla: copia el bloque, quita los "//" del inicio, y cambia SOLO lo marcado.

@@ -1,7 +1,8 @@
 <script>
   import { onMount } from 'svelte';
   import { api } from '../lib/api.js';
-  import { claseRegion } from '../lib/regions.js';
+  import { claseRegion, colorRegion } from '../lib/regions.js';
+  import { duracion } from '../lib/formato.js';
 
   // Planificador por tiempo (pantalla del turista): dice cuanto tiempo tiene y que le gusta,
   // y el backend devuelve, por ciudad, el plan que mas tiempo llena.
@@ -41,22 +42,8 @@
     }
   }
 
-  // 150 -> "2 h 30 min", 60 -> "1 h", 45 -> "45 min"
-  function duracion(min) {
-    const h = Math.floor(min / 60);
-    const m = min % 60;
-    if (h === 0) return `${m} min`;
-    return m === 0 ? `${h} h` : `${h} h ${m} min`;
-  }
-
   function dinero(v) {
     return '$' + v.toFixed(2);
-  }
-
-  // Color de la region, el mismo de las etiquetas y de los graficos
-  function color(region) {
-    const clave = claseRegion(region).replace('tag--', '');
-    return clave ? `var(--${clave})` : 'var(--ink)';
   }
 </script>
 
@@ -123,7 +110,7 @@
 
           <div class="tiempo" role="img" aria-label="{duracion(p.minutos)} ocupados de {duracion(resultado.minutosDisponibles)} en {p.city}">
             {#each p.experiencias as e (e.id)}
-              <span class="seg" style="flex: {e.duration_minutes} 1 0; background: {color(p.region)}" title={e.name}></span>
+              <span class="seg" style="flex: {e.duration_minutes} 1 0; background: {colorRegion(p.region)}" title={e.name}></span>
             {/each}
             {#if p.minutosLibres > 0}<span class="libre" style="flex: {p.minutosLibres} 1 0"></span>{/if}
           </div>

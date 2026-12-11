@@ -3,6 +3,9 @@ const reservationModel = require('../models/reservationModel');
 const { validateReservation } = require('../validators/reservationValidator');
 const { validatePlan } = require('../validators/planValidator');
 const { armarPlanes } = require('../lib/plan');
+const coreModel = require('../models/coreModel');
+const { validateRango } = require('../validators/rangoValidator');
+const { armarRankings } = require('../lib/ranking');
 
 // Lo que puede hacer el usuario turista: ver las experiencias activas y reservar una.
 // No puede crear, editar ni borrar nada: eso sigue siendo solo del administrador.
@@ -38,6 +41,16 @@ const turistaController = {
 
     const planes = armarPlanes(candidatas, { minutos, personas: people, presupuesto });
     res.json({ minutosDisponibles: minutos, personas: people, presupuesto, planes });
+  },
+
+  // Ranking por rango de fechas: que experiencias se ocuparon mas y cuales dieron mas provecho.
+  // Solo devuelve totales por experiencia (nunca quien reservo), asi no se expone ningun dato personal.
+  async ranking(req, res) {
+    const result = validateRango(req.query);
+    if (!result.ok) return res.status(400).json({ error: 'Revisa las fechas.', fields: result.errors });
+    const { desde, hasta } = result.values;
+    const filas = await coreModel.ranking(desde, hasta);
+    res.json({ desde, hasta, ...armarRankings(filas) });
   },
 
   async misReservas(req, res) {

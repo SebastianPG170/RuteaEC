@@ -8,6 +8,7 @@
   import Comparador from './pages/Comparador.svelte';
   import Catalogo from './pages/Catalogo.svelte';
   import Plan from './pages/Plan.svelte';
+  import Ranking from './pages/Ranking.svelte';
   // PLANTILLA DE REPORTE (comentada), paso 4a de 4: importar la pantalla (ver PLANTILLA_REPORTE.md)
   // import Reporte from './pages/Reporte.svelte';
 
@@ -29,7 +30,7 @@
     if (auth.loading) return;
     if (!auth.admin && ruta !== '/login') location.hash = '#/login';
     else if (auth.admin && ruta === '/login') location.hash = esTurista ? '#/catalogo' : '#/experiencias';
-    else if (esTurista && ruta !== '/catalogo' && ruta !== '/plan') location.hash = '#/catalogo';
+    else if (esTurista && ruta !== '/catalogo' && ruta !== '/plan' && ruta !== '/ranking') location.hash = '#/catalogo';
   });
 </script>
 
@@ -44,6 +45,7 @@
       <nav class="side__nav" aria-label="Principal">
         <a href="#/catalogo" class:activo={ruta === '/catalogo'}>Elegir experiencia</a>
         <a href="#/plan" class:activo={ruta === '/plan'}>Arma tu plan</a>
+        <a href="#/ranking" class:activo={ruta === '/ranking'}>Ranking</a>
       </nav>
       <div class="side__user">
         <span class="side__email">{auth.admin.email}</span>
@@ -53,6 +55,8 @@
     <main class="content">
       {#if ruta === '/plan'}
         <Plan />
+      {:else if ruta === '/ranking'}
+        <Ranking />
       {:else}
         <Catalogo />
       {/if}

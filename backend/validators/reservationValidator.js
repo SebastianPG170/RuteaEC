@@ -43,4 +43,4 @@ function validateReservation(input = {}, today = new Date()) {
   };
 }
 
-module.exports = { validateReservation };
+module.exports = { validateReservation, isRealDate };

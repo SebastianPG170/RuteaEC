@@ -27,6 +27,8 @@ router.get('/turista/mis-reservas', requireTurista, turista.misReservas);
 // Es POST (no GET) porque el navegador manda un cuerpo con horas, personas y categorias.
 // No cambia nada en la base: solo calcula y responde.
 router.post('/turista/plan', requireTurista, turista.plan);
+// GET porque solo lee: las fechas viajan en la URL (?desde=...&hasta=...)
+router.get('/turista/ranking', requireTurista, turista.ranking);
 
 // Todo lo de abajo exige sesion de administrador
 router.use(requireAdmin);
