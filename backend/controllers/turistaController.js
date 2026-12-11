@@ -43,9 +43,6 @@ const turistaController = {
     res.json({ minutosDisponibles: minutos, personas: people, presupuesto, planes });
   },
 
-  // Ranking por rango de fechas: que experiencias ocuparon mas los turistas y cuales dieron mas provecho.
-  // Cuenta solo reservas hechas por turistas (ver coreModel.ranking).
-  // Solo devuelve totales por experiencia (nunca quien reservo), asi no se expone ningun dato personal.
   async ranking(req, res) {
     const result = validateRango(req.query);
     if (!result.ok) return res.status(400).json({ error: 'Revisa las fechas.', fields: result.errors });

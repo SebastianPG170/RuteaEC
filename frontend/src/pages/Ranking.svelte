@@ -4,10 +4,7 @@
   import { claseRegion } from '../lib/regions.js';
   import { duracion, fechaCorta } from '../lib/formato.js';
 
-  // Pestaña del turista: en un rango de fechas, que experiencias ocuparon mas los turistas
-  // y cuales dieron mas provecho (horas de experiencia disfrutadas = personas x duracion).
-  // Solo cuentan las reservas hechas por turistas.
-  // toLocaleDateString('en-CA') da la fecha como año-mes-día en la hora local.
+
   const hoy = new Date();
   const haceUnMes = new Date(hoy.getTime() - 29 * 24 * 60 * 60 * 1000);
   let form = $state({ desde: haceUnMes.toLocaleDateString('en-CA'), hasta: hoy.toLocaleDateString('en-CA') });
