@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api.js';
   import { claseRegion } from '../lib/regions.js';
+  import GraficoRegiones from './GraficoRegiones.svelte';
 
   // La lectura (falta / sobra / equilibrada) la calcula el servidor; aquí solo se escribe en español.
   const LECTURAS = {
@@ -18,6 +19,16 @@
   // La región donde más se separan oferta y demanda es la más interesante de contar
   let masDesbalanceada = $derived(
     [...regiones].sort((a, b) => Math.abs(b.brecha) - Math.abs(a.brecha))[0]
+  );
+
+  // Lo que dibuja el gráfico: los mismos números que la tabla, listos para barras
+  let filas = $derived(
+    regiones.map((r) => ({
+      nombre: r.region,
+      oferta: r.ofertaPct,
+      demanda: r.demandaPct,
+      nota: hayDemanda ? `${LECTURAS[r.lectura]} (${signo(r.brecha)} pts)` : '',
+    }))
   );
 
   function signo(n) {
@@ -49,6 +60,13 @@
     <p class="hallazgo">
       {masDesbalanceada.region} tiene el {masDesbalanceada.ofertaPct}% de la oferta y recibe el {masDesbalanceada.demandaPct}% de la demanda.
     </p>
+  {/if}
+
+  {#if hayDemanda}
+    <section class="card">
+      <h2>Oferta contra demanda por región</h2>
+      <GraficoRegiones {filas} />
+    </section>
   {/if}
 
   <div class="table-wrap">

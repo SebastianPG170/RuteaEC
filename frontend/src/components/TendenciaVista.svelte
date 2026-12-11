@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { api } from '../lib/api.js';
   import { claseRegion } from '../lib/regions.js';
+  import GraficoTendencia from './GraficoTendencia.svelte';
 
   // El servidor manda el estado (sube, baja, igual, nueva, sin); aquí se traduce a texto y símbolo.
   const ESTADOS = {
@@ -22,12 +23,29 @@
   );
   let hayReservas = $derived(ciudades.some((c) => c.ultimos > 0 || c.anteriores > 0));
 
+  // Texto corto para el gráfico: el porcentaje si se puede sacar, y si no el nombre del estado
+  function porcentajeTexto(c) {
+    if (c.porcentaje === null) return ESTADOS[c.estado].texto;
+    return c.porcentaje > 0 ? `+${c.porcentaje}%` : `${c.porcentaje}%`.replace('-', '−');
+  }
+
   function cambioTexto(c) {
     const n = c.cambio > 0 ? `+${c.cambio}` : `${c.cambio}`.replace('-', '−');
     if (c.porcentaje === null) return n;
     const p = c.porcentaje > 0 ? `+${c.porcentaje}` : `${c.porcentaje}`.replace('-', '−');
     return `${n} (${p}%)`;
   }
+
+  // Lo que dibuja el gráfico, en el mismo orden que la tabla
+  let filas = $derived(
+    ordenadas.map((c) => ({
+      city: c.city,
+      region: c.region,
+      anteriores: c.anteriores,
+      ultimos: c.ultimos,
+      etiqueta: `${ESTADOS[c.estado].simbolo} ${porcentajeTexto(c)}`,
+    }))
+  );
 
   onMount(async () => {
     try {
@@ -53,6 +71,11 @@
   {#if !hayReservas}
     <p class="estado">Todavía no hay reservas en los últimos 60 días. Registra una en Reservas.</p>
   {:else}
+    <section class="card">
+      <h2>Personas por ciudad: antes y ahora</h2>
+      <GraficoTendencia {filas} />
+    </section>
+
     <div class="table-wrap">
       <table>
         <thead>

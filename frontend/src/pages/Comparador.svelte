@@ -4,6 +4,7 @@
   import { claseRegion } from '../lib/regions.js';
   import RegionesVista from '../components/RegionesVista.svelte';
   import TendenciaVista from '../components/TendenciaVista.svelte';
+  import GraficoCiudades from '../components/GraficoCiudades.svelte';
 
   // Las tres formas de comparar. Cada una pregunta algo distinto.
   const VISTAS = {
@@ -61,6 +62,15 @@
 
   let ordenadas = $derived(ordenar(datos.ciudades, criterio));
   let maximo = $derived(Math.max(1, ...datos.ciudades.map((c) => c[CRITERIOS[criterio].campo] ?? 0)));
+  // Lo que dibuja el gráfico: la misma lista ordenada de la tabla, con el valor y el texto de cada ciudad
+  let filasGrafico = $derived(
+    ordenadas.map((c) => ({
+      city: c.city,
+      region: c.region,
+      valor: c[CRITERIOS[criterio].campo],
+      texto: mostrar(c, criterio),
+    }))
+  );
   let masReservadas = $derived(datos.experiencias.filter((e) => e.visitantes > 0).slice(0, 5));
   let sinReservas = $derived(datos.experiencias.filter((e) => e.visitantes === 0));
 
@@ -105,6 +115,11 @@
   </div>
 
   <p class="formula card">{CRITERIOS[criterio].formula}</p>
+
+  <section class="card">
+    <h2>{CRITERIOS[criterio].etiqueta}: ciudades de mejor a peor</h2>
+    <GraficoCiudades filas={filasGrafico} />
+  </section>
 
   <div class="table-wrap">
     <table>
